@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladeria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <div id="izq">
+            <h2>Heladeria Steam</h2>
+            <label for="sabor">Sabor de helado</label>
+            <select id="sabor">
+                <option value="0">arequipe</option>
+                <option value="1">brownie</option>
+                <option value="2">Chocolate</option>
+                <option value="3">Fresa</option>
+                <option value="4">macadamia</option>
+                <option value="5">Maracuya</option>
+                <option value="6">Menta</option>
+                <option value="7">Vainilla</option>
+            </select>
+
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" value="1" min="1" step="1">
+            <button id="comprar" onclick="comprar()">Comprar</button>
+        </div>
+        <div id="derecha">
+            <img id="foto">
+            <h3 id="nombre"></h3>
+            <p id="textoCantidad"></p>
+            <p id="textoTotal"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
