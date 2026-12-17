@@ -14,11 +14,12 @@ body {
     align-items: center;
 
     min-height: 100vh;
+    padding: 20px;
 }
 
 .contenedor {
     background-color: white;
-    width: 410px;
+    width: min(410px, 100%);
     padding: 20px;
     border-radius: 10px;
 
@@ -27,11 +28,16 @@ body {
 }
 
 #izq, #derecha {
-    width: 50%;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 #izq h2 {
     margin-bottom: 45px;
+}
+
+#derecha {
+    text-align: center;
 }
 
 label {
@@ -64,31 +70,48 @@ button:hover {
 }
 
 img {
-    width: 180px;
-    height: 180px;
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
     object-fit: cover;
     border-radius: 50%;
 }
 
-#resumen {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 16px;
+#derecha h3,
+#derecha p {
+    overflow-wrap: anywhere;
 }
 
-#resumen h3 {
-    margin-bottom: 12px;
-    font-size: 21px;
+#derecha h3 {
+    margin: 12px 0 8px;
 }
 
-#resumen p {
+#derecha p {
     margin-bottom: 8px;
 }
 
-@media (max-width: 450px) {
-    .contenedor {
-        width: 95%;
-        gap: 10px;
+@media (max-width: 520px) {
+    body {
+        align-items: flex-start;
+        padding: 12px;
     }
 
+    .contenedor {
+        width: 100%;
+        max-width: 360px;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    #izq h2 {
+        margin-bottom: 24px;
+    }
+
+    select, input {
+        margin-bottom: 20px;
+    }
+
+    img {
+        max-width: 220px;
+    }
 }
